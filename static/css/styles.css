@@ -1,0 +1,58 @@
+:root {
+  --helix-blue: #1557a6;
+  --helix-blue-dark: #123f78;
+  --helix-ink: #17263b;
+  --helix-muted: #64748b;
+  --helix-line: #dbe4ee;
+  --helix-surface: #ffffff;
+  --helix-background: #f3f7fb;
+  --helix-green: #16804a;
+}
+
+* { letter-spacing: 0; }
+body { background: var(--helix-background) !important; color: var(--helix-ink); font-family: "Inter", sans-serif; }
+.eyebrow { color: var(--helix-blue); font-size: .68rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.section-kicker { color: var(--helix-muted); font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.workflow { align-items: center; background: var(--helix-surface); border: 1px solid var(--helix-line); border-radius: .65rem; display: flex; gap: .7rem; margin-top: 1.35rem; padding: .8rem 1rem; }
+.workflow-step { align-items: center; color: #94a3b8; display: flex; flex: 1; font-size: .73rem; font-weight: 700; gap: .45rem; white-space: nowrap; }
+.workflow-marker { align-items: center; border: 1px solid #cbd5e1; border-radius: 999px; display: inline-flex; height: 1.55rem; justify-content: center; width: 1.55rem; }
+.workflow-step.is-current, .workflow-step.is-complete { color: var(--helix-blue); }
+.workflow-step.is-current .workflow-marker, .workflow-step.is-complete .workflow-marker { background: var(--helix-blue); border-color: var(--helix-blue); color: white; }
+.workflow-step.is-complete .workflow-marker { font-size: 0; }
+.workflow-step.is-complete .workflow-marker::after { content: "✓"; font-size: .8rem; }
+.workflow-line { background: var(--helix-line); flex: .5; height: 1px; }
+.empty-state { align-items: center; display: flex; flex-direction: column; min-height: 22rem; justify-content: center; padding: 2rem; text-align: center; }
+.empty-state-icon { align-items: center; background: #e8f1fb; border-radius: 999px; color: var(--helix-blue); display: flex; font-size: 1.8rem; height: 4.25rem; justify-content: center; margin-bottom: 1rem; width: 4.25rem; }
+.empty-state h3 { color: var(--helix-ink); font-size: 1.2rem; font-weight: 750; margin: .45rem 0; }
+.empty-state p:last-child { color: var(--helix-muted); font-size: .9rem; max-width: 20rem; }
+.summary-panel { background: #f7fafc; border: 1px solid var(--helix-line); border-radius: .6rem; padding: 1rem; }
+.summary-status { color: var(--helix-green); font-size: .72rem; font-weight: 700; white-space: nowrap; }
+.summary-grid { display: grid; gap: .8rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.summary-grid div { border-top: 1px solid var(--helix-line); padding-top: .55rem; }
+.summary-grid dt { color: var(--helix-muted); font-size: .68rem; font-weight: 700; text-transform: uppercase; }
+.summary-grid dd { color: var(--helix-ink); font-size: .86rem; font-weight: 700; margin: .2rem 0 0; overflow-wrap: anywhere; }
+#dropzone { min-height: 10rem; }
+#run-analysis-btn { background: var(--helix-blue); }
+#run-analysis-btn:hover { background: var(--helix-blue-dark); }
+#results-container, #nutrigenomic-section { box-shadow: 0 8px 24px rgba(29, 58, 92, .06); }
+.nutrition-heading { align-items: flex-start; display: flex; gap: .8rem; }
+.nutrition-heading-icon { align-items: center; background: #e8f4ed; border-radius: .55rem; color: var(--helix-green); display: flex; flex: 0 0 2.5rem; font-size: 1.05rem; height: 2.5rem; justify-content: center; }
+.nutrition-subtitle { color: var(--helix-muted); font-size: .8rem; margin-top: .35rem; }
+.nutrition-content { margin-top: 1.15rem; }
+.nutrition-card { background: #f7fbf8; border: 1px solid #cfe6d8; border-radius: .6rem; padding: 1rem; }
+.nutrition-card-caution { background: #fffaf1; border-color: #f2d7a1; }
+.nutrition-card-label { align-items: center; color: var(--helix-green); display: flex; font-size: .7rem; font-weight: 800; gap: .45rem; letter-spacing: .08em; text-transform: uppercase; }
+.nutrition-card-caution .nutrition-card-label { color: #a16207; }
+.nutrition-guidance { color: var(--helix-ink); font-size: .9rem; line-height: 1.55; margin-top: .7rem; }
+.nutrition-basis { border-top: 1px solid rgba(100, 116, 139, .2); color: var(--helix-muted); font-size: .74rem; line-height: 1.45; margin-top: .85rem; padding-top: .65rem; }
+.nutrition-basis i { color: var(--helix-blue); margin-right: .25rem; }
+.nutrition-empty-state { align-items: center; background: #f7fafc; border: 1px dashed var(--helix-line); border-radius: .6rem; display: flex; flex-direction: column; padding: 1.8rem 1rem; text-align: center; }
+.nutrition-empty-icon { align-items: center; background: #e8f1fb; border-radius: 999px; color: var(--helix-blue); display: flex; font-size: 1.2rem; height: 3rem; justify-content: center; width: 3rem; }
+.nutrition-empty-state h4 { color: var(--helix-ink); font-size: .95rem; font-weight: 750; margin-top: .8rem; }
+.nutrition-empty-state p { color: var(--helix-muted); font-size: .8rem; line-height: 1.5; margin-top: .35rem; max-width: 28rem; }
+@media (max-width: 640px) {
+  .workflow { align-items: stretch; flex-direction: column; gap: .45rem; }
+  .workflow-line { height: 1px; width: 2rem; }
+  .workflow-step { flex: none; }
+  .summary-grid { grid-template-columns: 1fr; }
+}
